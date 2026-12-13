@@ -507,7 +507,7 @@ h1, h2, h3, h4 { font-weight: 500; letter-spacing: -.01em; }
 .clickable:hover { transform: none; box-shadow: none; border-color: var(--ink); }
 .icon { display: none; }
 .tag { padding: 0; background: none; border-radius: 0; color: var(--muted); font-size: 12px; font-weight: 500; letter-spacing: .02em; }
-.tag::before { content: '— '; color: var(--accent); }
+.tag::before { content: '· '; color: var(--accent); }
 .chip { border-radius: 999px; background: transparent; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); }
 .btn { border-radius: 999px; font-weight: 500; }
