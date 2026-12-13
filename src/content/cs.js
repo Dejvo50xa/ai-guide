@@ -1,5 +1,5 @@
 // Czech content for the whole site. en.js must mirror this structure (checked by scripts/content.test.mjs).
-const verified = '15. 11. 2026';
+const verified = '13. 12. 2026';
 
 export default {
   lang: 'cs',
@@ -69,15 +69,15 @@ export default {
     tipText: 'Vyber aplikaci s vyhledáváním a požaduj odkazy na zdroje. Samotný model nemusí mít přístup k internetu. Pro analýzu souborů zase ověř, že je tvoje aplikace umí načíst.',
     tasks: [['all', 'Všechny úkoly'], ['write', 'Psaní'], ['research', 'Rešerše'], ['code', 'Programování'], ['data', 'Data'], ['image', 'Obrázky'], ['video', 'Video'], ['audio', 'Audio']],
     items: [
-      { name: 'GPT-6 Astra', brand: 'OpenAI', type: 'text', tag: 'Náročné úkoly', desc: 'Komplexní uvažování a programování.', tasks: ['research', 'code'], tip: 'Zadej cíl, podklady a kritéria hotového výsledku.' },
-      { name: 'GPT-6.1 Sol / GPT-6 Luna', brand: 'OpenAI', type: 'text', tag: 'Efektivní provoz', desc: 'Sol se blíží Astře za nižší cenu, Luna míří na levné hromadné úlohy.', tasks: ['write', 'data'], tip: 'Začni menším modelem a ověř kvalitu na skutečných příkladech.' },
+      { name: 'GPT-6.3 Astra', brand: 'OpenAI', type: 'text', tag: 'Náročné úkoly', desc: 'Vlajková loď OpenAI na složité uvažování a programování.', tasks: ['research', 'code'], tip: 'Zadej cíl, podklady a kritéria hotového výsledku.' },
+      { name: 'GPT-6.2 Sol / 6.1 Terra / 6 Luna', brand: 'OpenAI', type: 'text', tag: 'Efektivní provoz', desc: 'Sol na každodenní práci a agenty, Terra je rychlá a dobře píše a pracuje s obrázky, Luna je nejlevnější na velké objemy.', tasks: ['write', 'data'], tip: 'Začni menším modelem a ověř kvalitu na skutečných příkladech.' },
       { name: 'Claude Fable 5.2', brand: 'Anthropic', type: 'text', tag: 'Složité projekty', desc: 'Náročné uvažování a dlouhé agentní úkoly.', tasks: ['research', 'code'], tip: 'Urči milníky, výstupy a okamžiky pro kontrolu.' },
-      { name: 'Claude Opus 5.5 / Sonnet 5.5', brand: 'Anthropic', type: 'text', tag: 'Práce a vývoj', desc: 'Opus pro komplexní práci, Sonnet pro kombinaci rychlosti a schopností.', tasks: ['write', 'code', 'data'], tip: 'Přilož příklad požadovaného výstupu a konkrétní omezení.' },
-      { name: 'Gemini 4 Carbon / Argon', brand: 'Google', type: 'text', tag: 'Vícekroková práce', desc: 'Carbon pro nejnáročnější uvažování, programování a vědu, Argon pro efektivní uvažování za nižší cenu.', tasks: ['code', 'data', 'research'], tip: 'Děl práci na ověřitelné kroky s jasným výsledkem.' },
+      { name: 'Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5', brand: 'Anthropic', type: 'text', tag: 'Práce a vývoj', desc: 'Opus pro většinu náročné práce, Sonnet jako rychlejší střed, Haiku na rychlé třídění a vytahování údajů.', tasks: ['write', 'code', 'data'], tip: 'Přilož příklad požadovaného výstupu a konkrétní omezení.' },
+      { name: 'Gemini 4 Carbon / Neon / Hydrogen', brand: 'Google', type: 'text', tag: 'Vícekroková práce', desc: 'Carbon na nejtěžší uvažování a vědu, Neon na rychlou práci na špičkové úrovni, Hydrogen na běžné programování a agenty. Argon od 15. 12. končí.', tasks: ['code', 'data', 'research'], tip: 'Děl práci na ověřitelné kroky s jasným výsledkem.' },
       { name: 'GPT-Image-2.6 Sunburst / Flare', brand: 'OpenAI', type: 'image', tag: 'Obrázky', desc: 'Sunburst pro detailní generování a úpravy, Flare pro rychlé zkoušení variant.', tasks: ['image'], tip: 'Popiš kompozici, světlo, poměr stran a co zachovat.' },
-      { name: 'Nano Banana 2.1', brand: 'Google', type: 'image', tag: 'Obrázky', desc: 'Tvorba a úpravy obrázků s lepší typografií a konzistencí napříč úpravami.', tasks: ['image'], tip: 'Přilož referenci a vyjmenuj konkrétní změny.' },
+      { name: 'Nano Banana 3', brand: 'Google', type: 'image', tag: 'Obrázky', desc: 'Obrázky až v 8K, průhledné pozadí a rozklad obrázku na vrstvy.', tasks: ['image'], tip: 'Přilož referenci a vyjmenuj konkrétní změny.' },
       { name: 'Gemini Omni Flash', brand: 'Google', type: 'video', tag: 'Video', desc: 'Rychlé generování a úpravy videa s vlastním zvukem; v Gemini API nahradil Veo 3.1 Preview.', tasks: ['video'], tip: 'Zadej scénu, pohyb kamery, akci a zvuk.' },
-      { name: 'Gemini 3.5 Transcribe', brand: 'Google', type: 'audio', tag: 'Přepis řeči', desc: 'Přepis s rozlišením mluvčích a časovými značkami.', tasks: ['audio'], tip: 'Přepis nejdřív zkontroluj, až potom z něj tvoř úkoly.' },
+      { name: 'Gemini Transcribe 1', brand: 'Google', type: 'audio', tag: 'Přepis řeči', desc: 'Přepis až osmihodinové nahrávky, s mluvčími, časem u každého slova a vlastním slovníkem.', tasks: ['audio'], tip: 'Přepis nejdřív zkontroluj, až potom z něj tvoř úkoly.' },
     ],
   },
 

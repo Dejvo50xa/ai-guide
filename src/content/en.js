@@ -1,5 +1,5 @@
 // English content. Must mirror the structure of cs.js (checked by scripts/content.test.mjs).
-const verified = 'Nov 15, 2026';
+const verified = 'Dec 13, 2026';
 
 export default {
   lang: 'en',
@@ -69,15 +69,15 @@ export default {
     tipText: 'Pick an app with web search and ask for links to sources. The model on its own may not have internet access. For file analysis, check that your app can actually read the files.',
     tasks: [['all', 'All tasks'], ['write', 'Writing'], ['research', 'Research'], ['code', 'Coding'], ['data', 'Data'], ['image', 'Images'], ['video', 'Video'], ['audio', 'Audio']],
     items: [
-      { name: 'GPT-6 Astra', brand: 'OpenAI', type: 'text', tag: 'Hard problems', desc: 'Complex reasoning and coding.', tasks: ['research', 'code'], tip: 'Give it the goal, your material, and what a finished result looks like.' },
-      { name: 'GPT-6.1 Sol / GPT-6 Luna', brand: 'OpenAI', type: 'text', tag: 'Cost-efficient', desc: 'Sol comes close to Astra at a lower price; Luna targets cheap high-volume tasks.', tasks: ['write', 'data'], tip: 'Start with the smaller model and check quality on real examples.' },
+      { name: 'GPT-6.3 Astra', brand: 'OpenAI', type: 'text', tag: 'Hard problems', desc: "OpenAI's flagship for complex reasoning and coding.", tasks: ['research', 'code'], tip: 'Give it the goal, your material, and what a finished result looks like.' },
+      { name: 'GPT-6.2 Sol / 6.1 Terra / 6 Luna', brand: 'OpenAI', type: 'text', tag: 'Cost-efficient', desc: 'Sol for everyday work and agents, Terra is fast with clear writing and good image handling, Luna is the cheapest for high volume.', tasks: ['write', 'data'], tip: 'Start with the smaller model and check quality on real examples.' },
       { name: 'Claude Fable 5.2', brand: 'Anthropic', type: 'text', tag: 'Complex projects', desc: 'Demanding reasoning and long agentic tasks.', tasks: ['research', 'code'], tip: 'Set milestones, deliverables, and checkpoints for review.' },
-      { name: 'Claude Opus 5.5 / Sonnet 5.5', brand: 'Anthropic', type: 'text', tag: 'Work and coding', desc: 'Opus for complex work, Sonnet for a mix of speed and capability.', tasks: ['write', 'code', 'data'], tip: 'Attach an example of the output you want and concrete constraints.' },
-      { name: 'Gemini 4 Carbon / Argon', brand: 'Google', type: 'text', tag: 'Multi-step work', desc: 'Carbon for the hardest reasoning, coding, and science; Argon for efficient reasoning at a lower price.', tasks: ['code', 'data', 'research'], tip: 'Split the work into verifiable steps with clear outcomes.' },
+      { name: 'Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5', brand: 'Anthropic', type: 'text', tag: 'Work and coding', desc: 'Opus for most demanding work, Sonnet as the faster middle, Haiku for quick sorting and extraction.', tasks: ['write', 'code', 'data'], tip: 'Attach an example of the output you want and concrete constraints.' },
+      { name: 'Gemini 4 Carbon / Neon / Hydrogen', brand: 'Google', type: 'text', tag: 'Multi-step work', desc: 'Carbon for the hardest reasoning and science, Neon for fast frontier-level work, Hydrogen for everyday coding and agents. Argon is retired on Dec 15.', tasks: ['code', 'data', 'research'], tip: 'Split the work into verifiable steps with clear outcomes.' },
       { name: 'GPT-Image-2.6 Sunburst / Flare', brand: 'OpenAI', type: 'image', tag: 'Images', desc: 'Sunburst for detailed generation and editing; Flare for fast iteration.', tasks: ['image'], tip: 'Describe composition, lighting, aspect ratio, and what to keep.' },
-      { name: 'Nano Banana 2.1', brand: 'Google', type: 'image', tag: 'Images', desc: 'Image creation and editing with better typography and consistency across edits.', tasks: ['image'], tip: 'Attach a reference and list the specific changes.' },
+      { name: 'Nano Banana 3', brand: 'Google', type: 'image', tag: 'Images', desc: 'Images up to 8K, transparent backgrounds and splitting an image into layers.', tasks: ['image'], tip: 'Attach a reference and list the specific changes.' },
       { name: 'Gemini Omni Flash', brand: 'Google', type: 'video', tag: 'Video', desc: 'Fast video generation and editing with native audio; replaced the Veo 3.1 Preview in the Gemini API.', tasks: ['video'], tip: 'Specify the scene, camera movement, action, and sound.' },
-      { name: 'Gemini 3.5 Transcribe', brand: 'Google', type: 'audio', tag: 'Speech to text', desc: 'Transcription with speaker labels and timestamps.', tasks: ['audio'], tip: 'Check the transcript first, then turn it into tasks.' },
+      { name: 'Gemini Transcribe 1', brand: 'Google', type: 'audio', tag: 'Speech to text', desc: 'Transcribes recordings up to 8 hours, with speakers, per-word timestamps and a custom vocabulary.', tasks: ['audio'], tip: 'Check the transcript first, then turn it into tasks.' },
     ],
   },
 
