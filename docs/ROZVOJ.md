@@ -4,6 +4,10 @@
 
 Světlý design podle Davidovy roadmapy, mobilní navigace, katalog modelů s filtrem a vyhledáváním, šest interaktivních workflow s kopírovatelnými prompty, modernizace doporučení pro reasoning a strukturované výstupy, rozšířený slovník a přístupné detaily technik. Původní akademie a nástroje jsou zachovány. Web neodesílá zadání do API.
 
+## Hotovo 22. 12. 2026
+
+Web je rozdělený na úvod, tři fáze (Začátečník, Pokročilý, Master, každá se šesti kroky a závěrečným úkolem) a stránku Nástroje, česky i anglicky. Texty fází jsou v `src/content/stages.cs.js` a `stages.en.js`, adresy v `src/routes.mjs`. Odškrtnuté kroky se ukládají jen v prohlížeči (`promptujai.progress.v1`). Staré odkazy typu `/#techniky` přesměrují na novou stránku. Údaje o bezplatných verzích Claude a Gemini jsou ověřené 22. 12. 2026 na claude.com/pricing a gemini.google/subscriptions; tarif ChatGPT se nepodařilo ověřit, proto ho web neuvádí.
+
 ## Hotovo 30. 9. 2026
 
 Redesign „Refined blue“ (viz `design-system/promptujai/MASTER.md`), anglická verze celého webu na `/en/` a `/en/repositories/`, cesty podle profese (4 role × 3 úkoly s kritérii dobrého výsledku) a trénink promptování (4 cvičení s lokální kontrolou pěti částí zadání a vzorovou verzí). Body 2 a 3 níže jsou tím v základní podobě hotové; cesty lze rozšířit na 5 úkolů na roli.

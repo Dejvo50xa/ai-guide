@@ -16,7 +16,7 @@ function compare(a, b, path, problems) {
       if (!(key in a) || !(key in b)) problems.push(`${path}.${key}: missing in ${key in a ? 'en' : 'cs'}`);
       else compare(a[key], b[key], `${path}.${key}`, problems);
     }
-  } else if (kind(a) === 'string' && (!a.trim() || !b.trim())) {
+  } else if (kind(a) === 'string' && !path.endsWith('.prompt') && (!a.trim() || !b.trim())) {
     problems.push(`${path}: empty string`);
   }
 }
@@ -36,7 +36,9 @@ test('ids, anchors and data keys match between languages', () => {
     paths: content.paths.items.map(p => p.id),
     techniques: content.techniques.items.map(t => [t.id, t.lvl]),
     exercises: content.practice.exercises.map(e => e.id),
-    anchors: [...content.nav.links, ...content.nav.extra].map(l => l[1]),
+    nav: content.nav.links.map(l => l[0]),
+    stages: content.stages.map(st => [st.id, st.steps.map(x => [x.id, Boolean(x.prompt), Boolean(x.note)])]),
+    skills: content.home.quiz.skills.map(q => [q.id, q.stage]),
     categories: content.catalog.categories.map(c => c[0]),
     types: Object.keys(content.catalog.types),
   });

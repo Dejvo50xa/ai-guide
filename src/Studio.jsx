@@ -1,10 +1,12 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import { Mark, SectionHead } from './Explore.jsx';
 import { copyText } from './clipboard.js';
 import { useContent } from './i18n.jsx';
+import { routes } from './routes.mjs';
 
 const StudioContext = createContext(null);
 const KEY = 'promptujai.library.v1';
+const PENDING_KEY = 'promptujai.preset.v1';
 const fieldKeys = ['title', 'role', 'context', 'task', 'sources', 'criteria', 'format'];
 
 function loadLibrary() {
@@ -12,6 +14,14 @@ function loadLibrary() {
     const data = JSON.parse(localStorage.getItem(KEY) || '[]');
     return Array.isArray(data) ? data.filter(x => x && typeof x.id === 'string' && typeof x.title === 'string' && typeof x.prompt === 'string' && x.fields && fieldKeys.every(k => typeof x.fields[k] === 'string')) : [];
   } catch { return []; }
+}
+
+// A preset chosen on another page, handed over through sessionStorage.
+function loadPending() {
+  try {
+    const preset = JSON.parse(sessionStorage.getItem(PENDING_KEY));
+    return preset && fieldKeys.every(k => typeof preset.fields?.[k] === 'string') ? preset : null;
+  } catch { return null; }
 }
 
 // Scroll to the builder and move keyboard focus there too, so the next Tab continues inside it.
@@ -22,15 +32,18 @@ function scrollToBuilder() {
 
 // Shared builder state, so the task launcher, career paths and library can all load prompts into the builder.
 export function StudioProvider({ children }) {
-  const { builder } = useContent();
+  const { builder, lang } = useContent();
+  const hasBuilder = document.documentElement.dataset.page === 'tools';
+  const [pending] = useState(() => (hasBuilder ? loadPending() : null));
+  useEffect(() => { if (hasBuilder) try { sessionStorage.removeItem(PENDING_KEY); } catch { /* storage blocked */ } }, [hasBuilder]);
   const empty = { title: '', role: '', context: '', task: '', sources: '', criteria: '', format: builder.formats[0] };
   const [editing, setEditing] = useState(null);
-  const [draft, setDraft] = useState(empty);
-  const [selected, setSelected] = useState(null);
-  const [notice, setNotice] = useState('');
+  const [draft, setDraft] = useState(() => ({ ...empty, ...pending?.fields }));
+  const [selected, setSelected] = useState(pending);
+  const [notice, setNotice] = useState(pending ? builder.notices.loaded : '');
   const [library, setLibrary] = useState(loadLibrary);
   // What the draft looked like after the last load or save; only edits beyond it count as unsaved.
-  const [baseline, setBaseline] = useState(empty);
+  const [baseline, setBaseline] = useState(draft);
   const dirty = fieldKeys.some(k => draft[k] !== baseline[k]);
   function persist(next) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); setLibrary(next); return true; }
@@ -46,6 +59,11 @@ export function StudioProvider({ children }) {
     return true;
   }
   function choose(preset) {
+    if (!hasBuilder) {
+      try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(preset)); } catch { /* the builder just opens empty */ }
+      location.href = routes[lang].tools + '#builder';
+      return;
+    }
     if (load(preset.fields, builder.notices.loaded)) { setEditing(null); setSelected(preset); }
   }
   const value = { editing, setEditing, draft, setDraft, setBaseline, selected, setSelected, notice, setNotice, library, persist, choose, load };

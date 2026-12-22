@@ -1,42 +1,48 @@
 import SiteNav, { Footer } from './SiteNav.jsx';
-import { Hero, ModelExplorer, Workflows } from './Explore.jsx';
+import { ModelExplorer, Workflows } from './Explore.jsx';
 import { StudioProvider, TaskLauncher, PromptStudio } from './Studio.jsx';
-import { Paths, Roadmap, Techniques, Practice, Agents, Templates, Glossary, Faq } from './Learn.jsx';
+import { Paths, Techniques, Mistakes, Practice, Agents, Templates, Glossary, Faq } from './Learn.jsx';
+import { Home, StagePage } from './Stages.jsx';
 import { useContent } from './i18n.jsx';
 
+function ToolsPage() {
+  const { toolsPage } = useContent();
+  return (
+    <>
+      <section className="stage-hero wrap" id="uvod" aria-labelledby="tools-title">
+        <span className="kicker">{toolsPage.kicker}</span>
+        <h1 id="tools-title">{toolsPage.title[0]}<em>{toolsPage.title[1]}</em></h1>
+        <p className="hero-text">{toolsPage.text}</p>
+        <nav className="chips" aria-label={toolsPage.title.join('')}>
+          {toolsPage.links.map(([label, href]) => <a className="chip chip-link" key={href} href={href}>{label}</a>)}
+        </nav>
+      </section>
+      <TaskLauncher />
+      <PromptStudio />
+      <ModelExplorer />
+      <Templates />
+      <Glossary />
+      <Faq />
+    </>
+  );
+}
+
+const pages = {
+  home: () => <Home />,
+  beginner: () => <StagePage id="beginner"><Practice /><Mistakes /></StagePage>,
+  advanced: () => <StagePage id="advanced"><Techniques /><Workflows /><Paths /></StagePage>,
+  master: () => <StagePage id="master"><Agents /></StagePage>,
+  tools: () => <ToolsPage />,
+};
+
 export default function App() {
-  const { nav, cta } = useContent();
+  const { nav } = useContent();
+  const page = document.documentElement.dataset.page;
   return (
     <StudioProvider>
       <a className="skip-link" href="#main">{nav.skip}</a>
-      <SiteNav />
-      <main id="main">
-        <Hero />
-        <TaskLauncher />
-        <ModelExplorer />
-        <Workflows />
-        <Paths />
-        <Roadmap />
-        <Techniques />
-        <Practice />
-        <PromptStudio />
-        <Agents />
-        <Templates />
-        <Glossary />
-        <Faq />
-        <section className="wrap" aria-labelledby="cta-title">
-          <div className="cta">
-            <div>
-              <h2 id="cta-title">{cta.title[0]}<em>{cta.title[1]}</em>{cta.title[2]}</h2>
-              <p>{cta.text}</p>
-            </div>
-            <div className="hero-actions">
-              <a className="btn" href="#builder">{cta.primary}</a>
-              <a className="btn btn-secondary" href="#techniky">{cta.secondary}</a>
-            </div>
-          </div>
-        </section>
-      </main>
+      <SiteNav page={page} />
+      <main id="main">{pages[page]()}</main>
       <Footer />
     </StudioProvider>
   );

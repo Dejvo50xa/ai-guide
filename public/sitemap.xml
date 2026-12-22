@@ -2,28 +2,84 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.promptujai.cz/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/" />
   </url>
   <url>
     <loc>https://www.promptujai.cz/en/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/" />
   </url>
   <url>
+    <loc>https://www.promptujai.cz/zacatecnik/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/zacatecnik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/beginner/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/zacatecnik/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/en/beginner/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/zacatecnik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/beginner/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/zacatecnik/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/pokrocily/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/pokrocily/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/advanced/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/pokrocily/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/en/advanced/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/pokrocily/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/advanced/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/pokrocily/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/master/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/master/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/master/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/master/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/en/master/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/master/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/master/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/master/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/nastroje/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/nastroje/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/nastroje/" />
+  </url>
+  <url>
+    <loc>https://www.promptujai.cz/en/tools/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/nastroje/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/nastroje/" />
+  </url>
+  <url>
     <loc>https://www.promptujai.cz/repozitare/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/repozitare/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/repositories/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/repozitare/" />
   </url>
   <url>
     <loc>https://www.promptujai.cz/en/repositories/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/repozitare/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/repositories/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/repozitare/" />
