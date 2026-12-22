@@ -21,49 +21,26 @@ export function SectionHead({ kicker, title, text, children, id }) {
   );
 }
 
-export function Hero() {
-  const { hero } = useContent();
+// The weak and strong version of one prompt. Each part lights up in turn with its chip (CSS only).
+export function ExampleCard() {
+  const { example } = useContent();
   return (
-    <>
-      <div className="hero-shell">
-      <div className="hero-bg" aria-hidden="true"><i /><i /><i /></div>
-      <section className="hero wrap" id="uvod" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <span className="kicker">{hero.kicker}</span>
-          <h1 id="hero-title">{hero.title[0]}<br />{hero.title[1]}<em>{hero.title[2]}</em></h1>
-          <p className="hero-text">{hero.text}</p>
-          <div className="hero-actions">
-            <a className="btn" href="#ukoly">{hero.primary} <Mark kind="arrow" /></a>
-            <a className="btn btn-secondary" href="#cesta">{hero.secondary}</a>
-          </div>
-        </div>
-        <figure className="hero-card" aria-label={hero.cardLabel}>
-          <span className="kicker" style={{ margin: 0 }}>{hero.cardLabel}</span>
-          <div>
-            <div className="label label-weak">{hero.weakLabel}</div>
-            <div className="prompt-box prompt-weak">{hero.weak}</div>
-          </div>
-          <div>
-            <div className="label label-strong">{hero.strongLabel}</div>
-            {/* Each part lights up in turn, together with its chip below (CSS only). */}
-            <div className="prompt-box hero-parts">
-              {hero.strongParts.map(([label, text], i) => <span key={label} style={{ '--i': i }}>{text} </span>)}
-            </div>
-            <ul className="hero-legend" aria-label={hero.partsLabel}>
-              {hero.strongParts.map(([label], i) => <li key={label} style={{ '--i': i }}>{label}</li>)}
-            </ul>
-          </div>
-          <p>{hero.cardNote}</p>
-        </figure>
-      </section>
+    <figure className="example" aria-label={example.cardLabel}>
+      <div>
+        <div className="label label-weak">{example.weakLabel}</div>
+        <div className="prompt-box prompt-weak">{example.weak}</div>
       </div>
-      <div className="wrap">
-        <div className="proof">
-          {hero.proof.map(([n, label], i) => <span key={label} style={{ '--i': i }}><strong>{n}</strong>{label}</span>)}
-          <span className="verified">{hero.verified}</span>
+      <div>
+        <div className="label label-strong">{example.strongLabel}</div>
+        <div className="prompt-box hero-parts">
+          {example.strongParts.map(([label, text], i) => <span key={label} style={{ '--i': i }}>{text} </span>)}
         </div>
+        <ul className="hero-legend" aria-label={example.partsLabel}>
+          {example.strongParts.map(([label], i) => <li key={label} style={{ '--i': i }}>{label}</li>)}
+        </ul>
       </div>
-    </>
+      <figcaption>{example.cardNote}</figcaption>
+    </figure>
   );
 }
 

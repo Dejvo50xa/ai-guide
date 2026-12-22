@@ -1,4 +1,6 @@
 // English content. Must mirror the structure of cs.js (checked by scripts/content.test.mjs).
+import { home, stageUi, stages } from './stages.en.js';
+
 const verified = 'Dec 13, 2026';
 
 export default {
@@ -7,26 +9,27 @@ export default {
 
   nav: {
     label: 'Main navigation',
-    links: [['Models', '#modely'], ['Workflows', '#workflow'], ['Techniques', '#techniky'], ['Practice', '#trenink'], ['Agents', '#agenti']],
-    catalog: ['Repositories', '/en/repositories/'],
-    extra: [['Paths by role', '#profese'], ['Glossary', '#slovnik'], ['Templates', '#sablony']],
+    links: [['beginner', 'Beginner'], ['advanced', 'Advanced'], ['master', 'Master'], ['tools', 'Tools'], ['catalog', 'Repositories']],
     cta: 'Build a prompt',
     menu: 'Menu',
     close: 'Close',
-    home: '/en/',
     switchLabel: 'Česky',
     switchShort: 'CS',
-    switchHome: '/',
-    switchCatalog: '/repozitare/',
     skip: 'Skip to content',
   },
 
-  hero: {
-    kicker: 'AI guide · free · no sign-up',
-    title: ['Write AI prompts', 'that ', 'work.'],
-    text: 'Pick the right model for your task, learn 12 techniques through examples, and take ready-made prompts back to work.',
-    primary: 'Find AI for my task',
-    secondary: 'Start with the basics',
+  home,
+  stageUi,
+  stages,
+
+  toolsPage: {
+    kicker: 'For every stage',
+    title: ['Tools ', 'and references'],
+    text: 'A prompt builder, model overview, templates, a glossary, and answers to common questions.',
+    links: [['Ready-made workflows', '#ukoly'], ['Prompt builder', '#builder'], ['Models', '#modely'], ['Templates', '#sablony'], ['Glossary', '#slovnik'], ['FAQ', '#faq']],
+  },
+
+  example: {
     cardLabel: 'Technique 02 · Context',
     weakLabel: 'Weak prompt',
     strongLabel: 'Strong prompt',
@@ -34,8 +37,6 @@ export default {
     strongParts: [['Situation', 'I run an online shop selling handmade backpacks (€100–160).'], ['Audience', 'My audience is outdoor fans aged 25–40.'], ['Limits', 'Budget: €600 a month, Instagram only so far.'], ['Task', 'Suggest the 3 channels with the best odds and the first step for each.']],
     partsLabel: 'Parts of the strong prompt',
     cardNote: 'Same question, but now the model knows the situation, the goal, and the limits.',
-    proof: [['12', 'techniques with examples'], ['6', 'hands-on workflows'], ['4', 'paths by role']],
-    verified: `Model details checked ${verified}`,
   },
 
   tasks: {
@@ -54,7 +55,7 @@ export default {
   ],
 
   models: {
-    kicker: '01 · Get your bearings',
+    kicker: 'Get your bearings',
     title: 'Which AI should you use today?',
     text: 'Start with what you want to do. The model name comes second.',
     verified: `Checked ${verified}`,
@@ -82,7 +83,7 @@ export default {
   },
 
   workflows: {
-    kicker: '02 · Try it for real',
+    kicker: 'Try it for real',
     title: 'From idea to result',
     text: 'Six workflows you can use today.',
     listLabel: 'Choose a workflow',
@@ -102,7 +103,7 @@ export default {
   },
 
   paths: {
-    kicker: '03 · For your job',
+    kicker: 'For your job',
     title: 'Paths by role',
     text: 'Three concrete tasks for each role. Each comes with a ready prompt and the criteria that tell you the result is good.',
     tabsLabel: 'Choose a role',
@@ -134,20 +135,8 @@ export default {
     ],
   },
 
-  roadmap: {
-    kicker: 'Your path',
-    title: 'Four levels, one direction',
-    text: 'From your first conversation with a model to orchestrating several agents. Each level builds on the one before.',
-    items: [
-      { name: 'Talk to a model', lvl: 'Beginner', weeks: 'Weeks 1–2', items: ['Role + context + a clear task', 'Iterate: “version 2, more specific”', 'Structured output (tables)', 'Spot and check a hallucination'] },
-      { name: 'Prompt like a pro', lvl: 'Intermediate', weeks: 'Weeks 3–5', items: ['Few-shot examples', 'Reasoning and checking results', 'Guardrails and constraints', 'Self-critique and revision', 'Your own system prompt'] },
-      { name: 'Build workflows', lvl: 'Advanced', weeks: 'Weeks 6–9', items: ['Breaking tasks down', 'Chaining with checks', 'Meta-prompting and templates', 'Checking with a critic', 'A prompt test set'] },
-      { name: 'Orchestrate agents', lvl: 'Expert', weeks: 'Week 10+', items: ['Anatomy of an agent', 'ReAct and tool use', 'Reflection and routing patterns', 'Loops with limits and logs', 'Orchestrator + sub-agents'] },
-    ],
-  },
-
   techniques: {
-    kicker: '04 · Technique library',
+    kicker: 'Technique library',
     title: '12 prompting techniques',
     text: 'For each: when to use it, a weak and a strong prompt, and an extra tip.',
     filters: [['all', 'All'], ['1', 'Basics'], ['2', 'Reasoning'], ['3', 'Advanced']],
@@ -191,7 +180,7 @@ export default {
   },
 
   practice: {
-    kicker: '05 · Practice',
+    kicker: 'Practice',
     title: 'Fix a vague prompt',
     text: 'Pick an exercise, rewrite the weak prompt for the situation, and compare it with a model answer.',
     tabsLabel: 'Choose an exercise',
@@ -226,7 +215,7 @@ export default {
   },
 
   builder: {
-    kicker: '06 · Interactive tool',
+    kicker: 'Interactive tool',
     title: 'Build a prompt live',
     text: 'Fill in the fields and watch your prompt come together. Then copy it or save it.',
     presetsLabel: 'Builder presets',
@@ -274,7 +263,7 @@ export default {
   },
 
   agents: {
-    kicker: '07 · Agentic systems',
+    kicker: 'Agentic systems',
     title: 'From chatbot to agent',
     text: 'An agent gets a goal and decides, acts, and repeats on its own until it’s done. Here’s its anatomy and the patterns it’s built on.',
     parts: [
@@ -391,19 +380,12 @@ export default {
     ],
   },
 
-  cta: {
-    title: ['Stop guessing. Start ', 'prompting', '.'],
-    text: 'Open the builder, write your first prompt, then move on to agents. All on one page, for free.',
-    primary: 'Open the prompt builder',
-    secondary: 'Browse techniques',
-  },
-
   footer: {
     about: 'A practical guide to prompting, choosing models, and agentic systems. Learning by doing, not by theory.',
     columns: [
-      ['Learn', [['Techniques', '#techniky'], ['Practice', '#trenink'], ['Prompt builder', '#builder'], ['Templates', '#sablony'], ['Glossary', '#slovnik']]],
-      ['Apply', [['Models', '#modely'], ['Workflows', '#workflow'], ['Paths by role', '#profese'], ['Repositories', '/en/repositories/']]],
-      ['Agents', [['Architectures', '#agenti'], ['Loop simulator', '#smycka'], ['FAQ', '#faq']]],
+      ['Stages', [['Beginner', '/en/beginner/'], ['Advanced', '/en/advanced/'], ['Master', '/en/master/']]],
+      ['Practice', [['Prompt practice', '/en/beginner/#trenink'], ['Techniques', '/en/advanced/#techniky'], ['Tasks by role', '/en/advanced/#profese'], ['Loop simulator', '/en/master/#smycka']]],
+      ['Tools', [['Prompt builder', '/en/tools/#builder'], ['Models', '/en/tools/#modely'], ['Templates', '/en/tools/#sablony'], ['Glossary', '/en/tools/#slovnik'], ['FAQ', '/en/tools/#faq'], ['Repositories', '/en/repositories/']]],
     ],
     note: 'Educational content · the principles apply across models (ChatGPT, Claude, Gemini, and others).',
     source: 'Website source code',

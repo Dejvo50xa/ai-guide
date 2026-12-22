@@ -35,28 +35,7 @@ export function Paths() {
   );
 }
 
-export function Roadmap() {
-  const { roadmap } = useContent();
-  return (
-    <section id="cesta" className="section band" aria-labelledby="cesta-title">
-      <div className="wrap">
-        <SectionHead id="cesta-title" kicker={roadmap.kicker} title={roadmap.title} text={roadmap.text} />
-        <ol className="grid cols-4" style={{ listStyle: 'none', padding: 0 }}>
-          {roadmap.items.map((r, i) => (
-            <li className="card level" key={r.name}>
-              <div className="level-top"><span className="level-num">{i + 1}</span><span>{r.weeks}</span></div>
-              <small>{r.lvl}</small>
-              <h3>{r.name}</h3>
-              <ul>{r.items.map(it => <li key={it}>{it}</li>)}</ul>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-function CopyButton({ text, labels, className = 'btn btn-small btn-secondary' }) {
+export function CopyButton({ text, labels, className = 'btn btn-small btn-secondary' }) {
   const [state, setState] = useState('idle');
   const timer = useRef();
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -101,7 +80,7 @@ function TechniqueDialog({ t, labels, onClose }) {
 }
 
 export function Techniques() {
-  const { techniques, templates, mistakes } = useContent();
+  const { techniques, templates } = useContent();
   const [filter, setFilter] = useState('all');
   const [open, setOpen] = useState(null);
   const opener = useRef(null);
@@ -125,17 +104,20 @@ export function Techniques() {
           ))}
         </div>
         {open && <TechniqueDialog t={open} labels={{ ...techniques, copy: templates.copy, copied: templates.copied, copyFailed: templates.copyFailed }} onClose={close} />}
-
-        <div className="subhead">
-          <span className="kicker">{mistakes.kicker}</span>
-          <h3>{mistakes.title}</h3>
-          <p>{mistakes.text}</p>
-        </div>
-        <ul className="grid cols-2" style={{ listStyle: 'none', padding: 0 }}>
-          {mistakes.items.map(m => <li className="mistake" key={m.p}><strong>{m.p}</strong><span>{m.fix}</span></li>)}
-        </ul>
       </section>
     </>
+  );
+}
+
+export function Mistakes() {
+  const { mistakes } = useContent();
+  return (
+    <section id="chyby" className="section wrap" aria-labelledby="chyby-title">
+      <SectionHead id="chyby-title" kicker={mistakes.kicker} title={mistakes.title} text={mistakes.text} />
+      <ul className="grid cols-2" style={{ listStyle: 'none', padding: 0 }}>
+        {mistakes.items.map(m => <li className="mistake" key={m.p}><strong>{m.p}</strong><span>{m.fix}</span></li>)}
+      </ul>
+    </section>
   );
 }
 

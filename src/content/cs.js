@@ -1,4 +1,6 @@
 // Czech content for the whole site. en.js must mirror this structure (checked by scripts/content.test.mjs).
+import { home, stageUi, stages } from './stages.cs.js';
+
 const verified = '13. 12. 2026';
 
 export default {
@@ -7,26 +9,27 @@ export default {
 
   nav: {
     label: 'Hlavní navigace',
-    links: [['Modely', '#modely'], ['Workflow', '#workflow'], ['Techniky', '#techniky'], ['Trénink', '#trenink'], ['Agenti', '#agenti']],
-    catalog: ['Repozitáře', '/repozitare/'],
-    extra: [['Cesty podle profese', '#profese'], ['Slovník', '#slovnik'], ['Šablony', '#sablony']],
+    links: [['beginner', 'Začátečník'], ['advanced', 'Pokročilý'], ['master', 'Master'], ['tools', 'Nástroje'], ['catalog', 'Repozitáře']],
     cta: 'Vytvořit prompt',
     menu: 'Menu',
     close: 'Zavřít',
-    home: '/',
     switchLabel: 'English',
     switchShort: 'EN',
-    switchHome: '/en/',
-    switchCatalog: '/en/repositories/',
     skip: 'Přejít k obsahu',
   },
 
-  hero: {
-    kicker: 'Průvodce AI · zdarma · bez registrace',
-    title: ['Piš AI zadání,', 'která ', 'fungují.'],
-    text: 'Vyber správný model pro svůj úkol, nauč se 12 technik na příkladech a odnes si hotové prompty do práce.',
-    primary: 'Najít AI pro můj úkol',
-    secondary: 'Začít od základů',
+  home,
+  stageUi,
+  stages,
+
+  toolsPage: {
+    kicker: 'Pro všechny fáze',
+    title: ['Nástroje ', 'a přehledy'],
+    text: 'Builder na zadání, přehled modelů, šablony, slovník a odpovědi na časté otázky.',
+    links: [['Hotové postupy', '#ukoly'], ['Prompt builder', '#builder'], ['Modely', '#modely'], ['Šablony', '#sablony'], ['Slovník', '#slovnik'], ['Časté otázky', '#faq']],
+  },
+
+  example: {
     cardLabel: 'Technika 02 · Kontext',
     weakLabel: 'Slabý prompt',
     strongLabel: 'Silný prompt',
@@ -34,8 +37,6 @@ export default {
     strongParts: [['Situace', 'Mám e-shop s ručně šitými batohy (2 500–4 000 Kč).'], ['Publikum', 'Cílím na outdoor nadšence 25–40 let.'], ['Omezení', 'Rozpočet 15 000 Kč měsíčně, zatím jen Instagram.'], ['Úkol', 'Navrhni 3 kanály s největší šancí a u každého první krok.']],
     partsLabel: 'Části silného promptu',
     cardNote: 'Stejná otázka, ale model teď zná situaci, cíl i omezení.',
-    proof: [['12', 'technik s příklady'], ['6', 'praktických workflow'], ['4', 'cesty podle profese']],
-    verified: `Obsah modelů ověřen ${verified}`,
   },
 
   tasks: {
@@ -54,7 +55,7 @@ export default {
   ],
 
   models: {
-    kicker: '01 · Zorientuj se',
+    kicker: 'Zorientuj se',
     title: 'Výběr AI modelu',
     text: 'Vyber úkol a uvidíš modely, které se na něj hodí.',
     verified: `Ověřeno ${verified}`,
@@ -82,7 +83,7 @@ export default {
   },
 
   workflows: {
-    kicker: '02 · Zkus to v praxi',
+    kicker: 'Zkus to v praxi',
     title: 'Pracovní postupy',
     text: 'Šest postupů krok za krokem, každý s promptem ke zkopírování.',
     listLabel: 'Vybrat pracovní postup',
@@ -102,7 +103,7 @@ export default {
   },
 
   paths: {
-    kicker: '03 · Podle tvé práce',
+    kicker: 'Podle tvé práce',
     title: 'Cesty podle profese',
     text: 'Tři konkrétní úkoly pro každou roli. Každý má připravené zadání a kritéria, podle kterých poznáš dobrý výsledek.',
     tabsLabel: 'Vybrat profesi',
@@ -134,20 +135,8 @@ export default {
     ],
   },
 
-  roadmap: {
-    kicker: 'Tvoje cesta',
-    title: 'Postup od začátečníka po agenty',
-    text: 'Čtyři úrovně od prvního chatu s modelem po řízení více agentů najednou. U každé je odhad, kolik týdnů jí věnovat.',
-    items: [
-      { name: 'Mluvit s modelem', lvl: 'Začátečník', weeks: 'Týden 1–2', items: ['Role + kontext + jasný úkol', 'Iterace: „verze 2, konkrétnější“', 'Strukturovaný výstup (tabulky)', 'Rozpoznat a ověřit halucinaci'] },
-      { name: 'Promptovat jako profík', lvl: 'Mírně pokročilý', weeks: 'Týden 3–5', items: ['Few-shot příklady', 'Uvažování a kontrola výsledku', 'Mantinely a zákazy', 'Sebekritika a revize', 'Vlastní system prompt'] },
-      { name: 'Stavět workflow', lvl: 'Pokročilý', weeks: 'Týden 6–9', items: ['Dekompozice úkolů', 'Řetězení s kontrolami', 'Meta-prompting a šablony', 'Ověřování přes oponenta', 'Testovací sada promptů'] },
-      { name: 'Orchestrovat agenty', lvl: 'Expert', weeks: 'Týden 10+', items: ['Anatomie agenta', 'ReAct a tool-use', 'Reflexní a routing vzory', 'Smyčky s limity a logy', 'Orchestrátor + sub-agenti'] },
-    ],
-  },
-
   techniques: {
-    kicker: '04 · Knihovna technik',
+    kicker: 'Knihovna technik',
     title: 'Techniky promptování',
     text: 'Dvanáct technik. U každé najdeš, kdy ji použít, slabou a silnou verzi promptu a tip.',
     filters: [['all', 'Vše'], ['1', 'Základ'], ['2', 'Uvažování'], ['3', 'Pokročilé']],
@@ -191,7 +180,7 @@ export default {
   },
 
   practice: {
-    kicker: '05 · Trénink',
+    kicker: 'Trénink',
     title: 'Oprav vágní zadání',
     text: 'Vyber cvičení, přepiš slabý prompt podle situace a porovnej ho s ukázkou.',
     tabsLabel: 'Vybrat cvičení',
@@ -226,7 +215,7 @@ export default {
   },
 
   builder: {
-    kicker: '06 · Interaktivní nástroj',
+    kicker: 'Interaktivní nástroj',
     title: 'Postav si prompt naživo',
     text: 'Vyplň pole a sleduj, jak se skládá tvůj prompt. Pak ho zkopíruj nebo ulož.',
     presetsLabel: 'Předvolby builderu',
@@ -274,7 +263,7 @@ export default {
   },
 
   agents: {
-    kicker: '07 · Agentní systémy',
+    kicker: 'Agentní systémy',
     title: 'Z chatbota agentem',
     text: 'Agent dostane cíl a sám rozhoduje, jedná a opakuje kroky, dokud není hotovo. Níž najdeš části, ze kterých se skládá, a pět běžných způsobů zapojení.',
     parts: [
@@ -391,19 +380,12 @@ export default {
     ],
   },
 
-  cta: {
-    title: ['Napiš svůj první ', 'prompt', '.'],
-    text: 'Builder ti prompt poskládá pole po poli. Běží v prohlížeči, zdarma a bez registrace.',
-    primary: 'Otevřít prompt builder',
-    secondary: 'Projít techniky',
-  },
-
   footer: {
     about: 'Praktický průvodce promptováním, výběrem modelů a agentními systémy. Učení praxí, ne teorií.',
     columns: [
-      ['Učení', [['Techniky', '#techniky'], ['Trénink', '#trenink'], ['Prompt builder', '#builder'], ['Šablony', '#sablony'], ['Slovník', '#slovnik']]],
-      ['Praxe', [['Modely', '#modely'], ['Workflow', '#workflow'], ['Cesty podle profese', '#profese'], ['Repozitáře', '/repozitare/']]],
-      ['Agenti', [['Architektury', '#agenti'], ['Simulátor smyčky', '#smycka'], ['FAQ', '#faq']]],
+      ['Fáze', [['Začátečník', '/zacatecnik/'], ['Pokročilý', '/pokrocily/'], ['Master', '/master/']]],
+      ['Procvičování', [['Trénink zadání', '/zacatecnik/#trenink'], ['Techniky', '/pokrocily/#techniky'], ['Úkoly podle profese', '/pokrocily/#profese'], ['Simulátor smyčky', '/master/#smycka']]],
+      ['Nástroje', [['Prompt builder', '/nastroje/#builder'], ['Modely', '/nastroje/#modely'], ['Šablony', '/nastroje/#sablony'], ['Slovník', '/nastroje/#slovnik'], ['Časté otázky', '/nastroje/#faq'], ['Repozitáře', '/repozitare/']]],
     ],
     note: 'Vzdělávací obsah · principy platí napříč modely (ChatGPT, Claude, Gemini a další).',
     source: 'Zdrojový kód webu',

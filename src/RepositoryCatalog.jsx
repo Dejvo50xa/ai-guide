@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { routes } from './routes.mjs';
 import SiteNav, { Footer } from './SiteNav.jsx';
 import { Mark } from './Explore.jsx';
 import { copyText } from './clipboard.js';
@@ -58,7 +59,7 @@ function RepoCard({ repo }) {
 }
 
 export default function RepositoryCatalog() {
-  const { catalog: c, nav, lang } = useContent();
+  const { catalog: c, lang } = useContent();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [type, setType] = useState('all');
@@ -115,9 +116,9 @@ export default function RepositoryCatalog() {
   return (
     <>
       <a className="skip-link" href="#catalog-results">{c.skip}</a>
-      <SiteNav catalog />
+      <SiteNav page="catalog" />
       <main className="wrap">
-        <a className="repo-back" href={nav.home}>{c.back}</a>
+        <a className="repo-back" href={routes[lang].home}>{c.back}</a>
         <section className="repo-hero" aria-labelledby="catalog-hero">
           <div>
             <span className="kicker">{c.kicker}</span>
@@ -162,7 +163,7 @@ export default function RepositoryCatalog() {
         </section>
         <section className="repo-next" aria-labelledby="catalog-next">
           <div><span className="kicker">{c.nextKicker}</span><h2 id="catalog-next">{c.nextTitle}</h2><p>{c.nextText}</p></div>
-          <a className="btn" href={nav.home + '#builder'}>{c.nextCta} ↗</a>
+          <a className="btn" href={routes[lang].tools + '#builder'}>{c.nextCta} ↗</a>
         </section>
       </main>
       <Footer />

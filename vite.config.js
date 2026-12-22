@@ -9,8 +9,16 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        beginner: 'zacatecnik/index.html',
+        advanced: 'pokrocily/index.html',
+        master: 'master/index.html',
+        tools: 'nastroje/index.html',
         repositories: 'repozitare/index.html',
         en: 'en/index.html',
+        enBeginner: 'en/beginner/index.html',
+        enAdvanced: 'en/advanced/index.html',
+        enMaster: 'en/master/index.html',
+        enTools: 'en/tools/index.html',
         enRepositories: 'en/repositories/index.html',
       },
     },
