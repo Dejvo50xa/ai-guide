@@ -13,10 +13,18 @@ the site makes itself is an optional, visitor-triggered refresh of GitHub star c
 | --- | --- | --- |
 | `/` | Czech | `index.html` |
 | `/en/` | English | `en/index.html` |
+| `/zacatecnik/` | Czech | `zacatecnik/index.html` |
+| `/pokrocily/` | Czech | `pokrocily/index.html` |
+| `/master/` | Czech | `master/index.html` |
+| `/nastroje/` | Czech | `nastroje/index.html` |
+| `/en/beginner/` | English | `en/beginner/index.html` |
+| `/en/advanced/` | English | `en/advanced/index.html` |
+| `/en/master/` | English | `en/master/index.html` |
+| `/en/tools/` | English | `en/tools/index.html` |
 | `/repozitare/` | Czech | `repozitare/index.html` |
 | `/en/repositories/` | English | `en/repositories/index.html` |
 
-Each HTML file sets `<html lang>`, and `src/i18n.jsx` loads only that language's content file.
+Each HTML file sets `<html lang data-page>` (addresses are in `src/routes.mjs`), and `src/i18n.jsx` loads only that language's content file.
 
 ## Local development
 
