@@ -40,7 +40,7 @@ export default {
   },
 
   tasks: {
-    kicker: 'Začni svým úkolem',
+    kicker: 'Podle úkolu',
     title: 'Hotové postupy pro běžné úkoly',
     text: 'Vyber si cíl. Dostaneš postup, vhodný typ nástroje a připravené zadání v builderu.',
   },
@@ -55,7 +55,7 @@ export default {
   ],
 
   models: {
-    kicker: 'Zorientuj se',
+    kicker: 'Přehled modelů',
     title: 'Výběr AI modelu',
     text: 'Vyber úkol a uvidíš modely, které se na něj hodí.',
     verified: `Ověřeno ${verified}`,
@@ -83,7 +83,7 @@ export default {
   },
 
   workflows: {
-    kicker: 'Zkus to v praxi',
+    kicker: 'Návody',
     title: 'Pracovní postupy',
     text: 'Šest postupů krok za krokem, každý s promptem ke zkopírování.',
     listLabel: 'Vybrat pracovní postup',
@@ -93,7 +93,7 @@ export default {
     copied: 'Prompt zkopírován. Doplň hranaté závorky.',
     copyFailed: 'Kopírování se nepodařilo. Označ text a zkopíruj ho ručně.',
     items: [
-      { id: 'research', title: 'Rešerše se zdroji', time: 'Práce se zdroji', desc: 'Přehled, ve kterém má každé tvrzení odkaz.', steps: ['Vymez otázku, období a region.', 'Použij vyhledávání a preferuj primární zdroje.', 'Otevři citované stránky a prověř, zda tvrzení podporují.'], prompt: 'Zjisti [otázka] pro [region] k [datum]. Vyhledej primární zdroje. U každého klíčového tvrzení přidej odkaz a datum. Odděl fakta, odhady a rozpory. Pokud nemáš přístup k webu, řekni to a neuváděj neověřené aktuální údaje.' },
+      { id: 'research', title: 'Rešerše se zdroji', time: 'Práce se zdroji', desc: 'Přehled, ve kterém má každé tvrzení odkaz.', steps: ['Vymez otázku, období a region.', 'Použij vyhledávání a preferuj primární zdroje.', 'Otevři citované stránky a prověř, zda tvrzení podporují.'], prompt: 'Zjisti [otázka] pro [region] k [datum]. Vyhledej primární zdroje. U každého tvrzení, na kterém závěr stojí, přidej odkaz a datum. Odděl fakta, odhady a rozpory. Pokud nemáš přístup k webu, řekni to a neuváděj neověřené aktuální údaje.' },
       { id: 'write', title: 'Text ve tvém stylu', time: 'Psaní a komunikace', desc: 'AI píše podle dvou tvých ukázek.', steps: ['Přilož dvě ukázky svého stylu.', 'Zadej publikum, účel a požadovanou délku.', 'Zkontroluj fakta a uprav první verzi.'], prompt: 'Napiš [typ textu] pro [publikum]. Cíl: [co má čtenář udělat]. Použij můj styl z těchto ukázek: [ukázky]. Povolená fakta: [podklady]. Rozsah: [délka]. Vrať jednu verzi a upozorni na informace, které mi chybí.' },
       { id: 'data', title: 'Analýza tabulky', time: 'Analýza dat', desc: 'Pochop čísla a ověř jejich význam.', steps: ['Přilož anonymizovaná data a vysvětli sloupce.', 'Zkontroluj prázdné hodnoty, jednotky a duplicity.', 'Nech spočítat metriky nástrojem a ověř vzorek ručně.'], prompt: 'Analyzuj přiloženou tabulku. Cíl: [rozhodnutí]. Význam sloupců: [popis]. Nejdřív prověř chybějící hodnoty, duplicity a jednotky. Výpočty proveď nástrojem, pokud je dostupný. Vrať metriky, jejich definice, 3 zjištění a omezení. Chybějící data nevymýšlej.' },
       { id: 'code', title: 'Úprava webu s AI', time: 'Programování', desc: 'Malé změny, jasná kontrola výsledku.', steps: ['Popiš konkrétní chování a ukaž existující projekt.', 'Nech implementovat jednu uzavřenou změnu.', 'Ověř funkčnost, mobilní zobrazení a přístupnost.'], prompt: 'V existujícím projektu implementuj [změna]. Nejdřív prozkoumej strukturu a respektuj zavedený styl. Hotovo znamená: [kritéria]. Ověř relevantní testy a sestavení. Zkontroluj klávesnici a mobil. Na konci uveď, co jsi ověřil a co zůstává nejisté.' },
@@ -113,8 +113,8 @@ export default {
     tool: 'Textový chat nebo chat se soubory',
     items: [
       { id: 'marketing', name: 'Marketing', intro: 'Obsah, kampaně a práce se zpětnou vazbou.', tasks: [
-        { title: 'Obsahový plán na měsíc', situation: 'Potřebuješ plán příspěvků, který navazuje na cíl kampaně, ne náhodná témata.', fields: { title: 'Obsahový plán', role: 'Obsahový stratég pro sociální sítě', context: 'Značka [název] prodává [produkt] pro [publikum]. Cíl měsíce: [cíl]. Kanály: [kanály].', task: 'Navrhni plán 12 příspěvků na 4 týdny. U každého uveď téma, formát, háček a výzvu k akci.', sources: '[Minulé úspěšné příspěvky, tón značky, důležitá data]', criteria: 'Každý příspěvek podporuje cíl měsíce. Žádná vymyšlená čísla ani slevy. Střídej formáty.', format: 'Tabulka' }, checks: ['Každý příspěvek má jasnou vazbu na cíl.', 'Formáty a témata se neopakují dokola.', 'Neobsahuje vymyšlené akce, ceny ani statistiky.'] },
-        { title: 'Varianty reklamního textu', situation: 'Chceš otestovat více přístupů, ne pět přeformulování jedné věty.', fields: { title: 'Varianty reklamy', role: 'Copywriter výkonnostních kampaní', context: 'Propagujeme [produkt] pro [publikum]. Hlavní přínos: [přínos]. Omezení platformy: [počet znaků].', task: 'Napiš 5 variant reklamního textu, každou s jiným úhlem (problém, přínos, důkaz, zvědavost, naléhavost).', sources: '[Ověřená fakta o produktu, recenze, které smíme citovat]', criteria: 'Dodrž limit znaků. U každé varianty napiš, co testuje. Nepoužívej tvrzení, která nejsou v podkladech.', format: 'Tabulka' }, checks: ['Varianty se liší úhlem, ne jen slovy.', 'Dodržují limit znaků platformy.', 'Tvrzení odpovídají dodaným podkladům.'] },
+        { title: 'Obsahový plán na měsíc', situation: 'Potřebuješ plán příspěvků, který navazuje na cíl kampaně.', fields: { title: 'Obsahový plán', role: 'Obsahový stratég pro sociální sítě', context: 'Značka [název] prodává [produkt] pro [publikum]. Cíl měsíce: [cíl]. Kanály: [kanály].', task: 'Navrhni plán 12 příspěvků na 4 týdny. U každého uveď téma, formát, háček a výzvu k akci.', sources: '[Minulé úspěšné příspěvky, tón značky, důležitá data]', criteria: 'Každý příspěvek podporuje cíl měsíce. Žádná vymyšlená čísla ani slevy. Střídej formáty.', format: 'Tabulka' }, checks: ['Každý příspěvek má jasnou vazbu na cíl.', 'Formáty a témata se neopakují dokola.', 'Neobsahuje vymyšlené akce, ceny ani statistiky.'] },
+        { title: 'Varianty reklamního textu', situation: 'Chceš otestovat pět různých přístupů k jedné reklamě.', fields: { title: 'Varianty reklamy', role: 'Copywriter výkonnostních kampaní', context: 'Propagujeme [produkt] pro [publikum]. Hlavní přínos: [přínos]. Omezení platformy: [počet znaků].', task: 'Napiš 5 variant reklamního textu, každou s jiným úhlem (problém, přínos, důkaz, zvědavost, naléhavost).', sources: '[Ověřená fakta o produktu, recenze, které smíme citovat]', criteria: 'Dodrž limit znaků. U každé varianty napiš, co testuje. Nepoužívej tvrzení, která nejsou v podkladech.', format: 'Tabulka' }, checks: ['Každá varianta staví na jiném argumentu.', 'Dodržují limit znaků platformy.', 'Tvrzení odpovídají dodaným podkladům.'] },
         { title: 'Shrnutí zpětné vazby zákazníků', situation: 'Máš desítky recenzí nebo odpovědí z dotazníku a potřebuješ z nich rozhodnutí.', fields: { title: 'Analýza zpětné vazby', role: 'Analytik zákaznické zkušenosti', context: 'Máme [počet] recenzí k [produkt/služba] za [období]. Rozhodujeme o [rozhodnutí].', task: 'Seskup zpětnou vazbu do max 5 témat, seřaď je podle četnosti a u každého přidej 2 doslovné citace.', sources: '[Vlož anonymizované recenze]', criteria: 'Četnosti počítej jen z dodaných dat. Odděl chválu a stížnosti. Na konci 3 doporučení s vazbou na témata.', format: 'Odrážky' }, checks: ['Témata jsou podložená citacemi.', 'Četnosti odpovídají dodaným datům.', 'Doporučení vyplývají z nalezených témat.'] },
       ] },
       { id: 'office', name: 'Kancelářská práce', intro: 'E-maily, porady a podklady pro vedení.', tasks: [
@@ -123,13 +123,13 @@ export default {
         { title: 'Tabulka jako přehled pro vedení', situation: 'Vedení chce z tabulky pochopit stav během dvou minut.', fields: { title: 'Přehled pro vedení', role: 'Analytik, který píše pro vedení', context: 'Tabulka obsahuje [co] za [období]. Vedení rozhoduje o [rozhodnutí].', task: 'Napiš přehled: 3 hlavní zjištění, 1 riziko a doporučení. Uveď, ze kterých sloupců vycházíš.', sources: '[Tabulka a význam sloupců; soubor přilož v AI aplikaci]', criteria: 'Výpočty ověř nástrojem. Žádná čísla mimo data. Max 200 slov.', format: 'Krátký odstavec' }, checks: ['Každé číslo jde dohledat v tabulce.', 'Doporučení navazuje na zjištění.', 'Dá se přečíst za dvě minuty.'] },
       ] },
       { id: 'business', name: 'Podnikatel', intro: 'Malá firma nebo e-shop bez vlastního týmu.', tasks: [
-        { title: 'Popis produktu pro e-shop', situation: 'Potřebuješ popis, který prodává, ale nic nepřikrášluje.', fields: { title: 'Popis produktu', role: 'Copywriter e-shopů', context: 'Prodávám [produkt] zákazníkům, kteří [potřeba]. Tón značky: [tón].', task: 'Napiš popis produktu: nadpis, 3 přínosy, parametry a krátký odstavec o použití.', sources: '[Parametry, materiál, rozměry, ověřené vlastnosti]', criteria: 'Používej jen dodané parametry. Max 150 slov. Bez superlativů, které nejde doložit.', format: 'Odrážky' }, checks: ['Parametry odpovídají podkladům.', 'Přínosy mluví o zákazníkovi, ne o výrobku.', 'Žádné nedoložené superlativy.'] },
+        { title: 'Popis produktu pro e-shop', situation: 'Potřebuješ popis, který prodává, ale nic nepřikrášluje.', fields: { title: 'Popis produktu', role: 'Copywriter e-shopů', context: 'Prodávám [produkt] zákazníkům, kteří [potřeba]. Tón značky: [tón].', task: 'Napiš popis produktu: nadpis, 3 přínosy, parametry a krátký odstavec o použití.', sources: '[Parametry, materiál, rozměry, ověřené vlastnosti]', criteria: 'Používej jen dodané parametry. Max 150 slov. Bez superlativů, které nejde doložit.', format: 'Odrážky' }, checks: ['Parametry odpovídají podkladům.', 'Každý přínos říká, co z něj má zákazník.', 'Žádné nedoložené superlativy.'] },
         { title: 'Odpovědi na časté dotazy', situation: 'Zákazníci se ptají pořád na totéž a chceš jednotné odpovědi.', fields: { title: 'Časté dotazy', role: 'Vedoucí zákaznické podpory', context: 'Firma [název] nabízí [služba]. Nejčastější dotazy: [seznam].', task: 'Napiš odpovědi na každý dotaz, max 3 věty na odpověď.', sources: '[Obchodní podmínky, ceník, doba dodání, reklamační řád]', criteria: 'Vycházej jen z podkladů. Když odpověď v podkladech není, napiš „doplnit“. Vstřícný tón.', format: 'Odrážky' }, checks: ['Odpovědi odpovídají obchodním podmínkám.', 'Chybějící informace jsou označené „doplnit“.', 'Každá odpověď je krátká a srozumitelná.'] },
         { title: 'Kontrola nabídky před odesláním', situation: 'Než pošleš nabídku klientovi, chceš najít nejasnosti a chyby.', fields: { title: 'Kontrola nabídky', role: 'Pečlivý obchodní ředitel', context: 'Posílám nabídku [služba] klientovi [typ klienta]. Klient řeší [problém].', task: 'Zkontroluj nabídku: nejasnosti, chybějící údaje, rozpory v cenách a místa, kde může klient zaváhat.', sources: '[Vlož text nabídky]', criteria: 'Výpočty přepočítej. U každého problému uveď místo v textu a návrh opravy. Nic nepřepisuj celé.', format: 'Tabulka' }, checks: ['Ceny a součty jsou přepočítané.', 'Každý problém má konkrétní místo a opravu.', 'Nabídka zůstává tvoje, jen opravená.'] },
       ] },
       { id: 'developer', name: 'Vývojář', intro: 'Porozumění kódu, testy a revize.', tasks: [
         { title: 'Vysvětlení cizího kódu', situation: 'Přebíráš projekt a potřebuješ rychle pochopit, co která část dělá.', fields: { title: 'Vysvětlení kódu', role: 'Senior vývojář, který zaučuje kolegy', context: 'Projekt v [jazyk/framework]. Potřebuji upravit [oblast].', task: 'Vysvětli, co kód dělá, jak tečou data a kde jsou rizika pro plánovanou změnu.', sources: '[Vlož soubor nebo dej nástroji přístup k projektu]', criteria: 'Odkazuj na konkrétní funkce a řádky. Odděl jistotu od odhadu. Nic neměň.', format: 'Krok za krokem' }, checks: ['Odkazuje na konkrétní funkce a řádky.', 'Odlišuje ověřené od odhadovaného.', 'Upozorní na rizika plánované změny.'] },
-        { title: 'Testy k existující funkci', situation: 'Funkce nemá testy a ty ji chceš bezpečně upravit.', fields: { title: 'Testy funkce', role: 'Vývojář se zaměřením na testování', context: 'Funkce [název] v [jazyk], testovací nástroj [framework].', task: 'Napiš testy pro běžné případy, hraniční hodnoty a chybové stavy. Pak je spusť.', sources: '[Kód funkce a ukázka existujících testů]', criteria: 'Testy popisují chování, ne implementaci. Uveď, které případy jsi nepokryl a proč.', format: 'Implementace a přehled změn' }, checks: ['Pokrývá hraniční hodnoty a chyby.', 'Testy byly skutečně spuštěné.', 'Uvádí, co zůstalo nepokryté.'] },
+        { title: 'Testy k existující funkci', situation: 'Funkce nemá testy a ty ji chceš bezpečně upravit.', fields: { title: 'Testy funkce', role: 'Vývojář se zaměřením na testování', context: 'Funkce [název] v [jazyk], testovací nástroj [framework].', task: 'Napiš testy pro běžné případy, hraniční hodnoty a chybové stavy. Pak je spusť.', sources: '[Kód funkce a ukázka existujících testů]', criteria: 'Testy ověřují chování funkce a nezávisí na tom, jak je napsaná. Uveď, které případy jsi nepokryl a proč.', format: 'Implementace a přehled změn' }, checks: ['Pokrývá hraniční hodnoty a chyby.', 'Testy proběhly a vidíš jejich výstup.', 'Uvádí, co zůstalo nepokryté.'] },
         { title: 'Revize změn před sloučením', situation: 'Chceš druhý pohled na změny dřív, než je pošleš kolegům.', fields: { title: 'Revize kódu', role: 'Přísný, ale férový reviewer', context: 'Změna řeší [problém] v [projekt].', task: 'Zkontroluj diff: chyby, bezpečnost, čitelnost a chybějící testy. Seřaď nálezy podle závažnosti.', sources: '[Vlož diff nebo odkaz na změny]', criteria: 'U každého nálezu uveď soubor, řádek a konkrétní scénář selhání. Styl řeš až nakonec.', format: 'Tabulka' }, checks: ['Nálezy mají soubor, řádek a scénář.', 'Seřazeno podle závažnosti.', 'Neztrácí se v kosmetice.'] },
       ] },
     ],
@@ -158,13 +158,13 @@ export default {
       { id: 'decompose', name: 'Dekompozice úkolu', lvl: 2, tag: 'uvažování', kdy: 'Velké úkoly: e-book, byznys plán, refaktoring, analýza trhu.', co: 'Velký úkol zadaný najednou dopadne špatně. Nech model navrhnout osnovu, schval ji a pak generuj po částech, které průběžně opravuješ.', spatne: 'Napiš mi e-book o zdravém spánku.', dobre: 'Krok 1 (teď): Navrhni osnovu e-booku „Zdravý spánek pro práci z domova“: 6 kapitol, u každé 3 odrážky a cílový počet slov. Nic nepiš, jen osnovu. Po schválení píšeme kapitolu po kapitole.', tip: 'Mezi kroky piš opravy, model se jimi v dalších částech řídí.' },
       { id: 'prefill', name: 'Schéma a validace', lvl: 3, tag: 'pokročilé', kdy: 'Když výstup zpracovává aplikace a potřebuje přesně dané schéma.', co: 'Pro JSON použij strukturovaný výstup se schématem, pokud ho API podporuje. Samotná textová instrukce platný JSON nezaručí. Podpora předvyplnění odpovědi závisí na modelu; není univerzální.', spatne: 'Vrať mi to jako JSON.', dobre: 'Extrahuj kontakty z textu. Vrať POUZE validní JSON, žádný další text. Začni přesně znakem { a použij schéma: {"kontakty":[{"jmeno":"","email":"","telefon":null}]}. Chybějící = null.', tip: 'Přidej i zákaz: „žádný text před ani za JSON“.' },
       { id: 'chaining', name: 'Řetězení promptů', lvl: 3, tag: 'pokročilé', kdy: 'Workflow s fázemi: výzkum → osnova → draft → revize → finále.', co: 'Výstup jednoho promptu je vstupem dalšího. Každý krok má jeden jasný úkol. Jednotlivé kroky se snáz ladí a opravují; přínos si ověř na svém úkolu. Agenti fungují na stejném principu.', spatne: 'Přečti recenze, najdi problémy, navrhni řešení a plán. (vše najednou)', dobre: 'P1: „Z 50 recenzí extrahuj všechny stížnosti jako seznam.“\nP2: „Seskup do max 5 témat, seřaď podle četnosti.“\nP3: „Pro top 3 navrhni opatření s odhadem nákladů.“\nKaždý krok zkontroluješ.', tip: 'Mezivýstupy si ukládej. Když selže krok 3, nemusíš opakovat 1 a 2.' },
-      { id: 'meta', name: 'Meta-prompting', lvl: 3, tag: 'pokročilé', kdy: 'Když nevíš, jak prompt napsat, nebo ho chceš zlepšit.', co: 'Nech model prompt napsat nebo vylepšit. Popiš cíl a požádej, ať se tě nejdřív zeptá na chybějící informace. Návrh vyzkoušej na skutečných vstupech.', spatne: '(hodiny ručního ladění metodou pokus–omyl)', dobre: 'Chci, aby mi AI pravidelně pomáhala psát LinkedIn posty v mém stylu. Navrhni znovupoužitelnou prompt-šablonu. Nejdřív se zeptej na vše potřebné (styl, témata, publikum, příklady), pak šablonu sestav s poli k doplnění.', tip: 'Funguje i obráceně: „Tady je můj prompt a špatný výstup. Proč selhává?“' },
+      { id: 'meta', name: 'Meta-prompting', lvl: 3, tag: 'pokročilé', kdy: 'Když nevíš, jak prompt napsat, nebo ho chceš zlepšit.', co: 'Nech model prompt napsat nebo vylepšit. Popiš cíl a požádej, ať se tě nejdřív zeptá na chybějící informace. Návrh vyzkoušej na vstupech z praxe.', spatne: '(hodiny ručního ladění metodou pokus–omyl)', dobre: 'Chci, aby mi AI pravidelně pomáhala psát LinkedIn posty v mém stylu. Navrhni znovupoužitelnou prompt-šablonu. Nejdřív se zeptej na vše potřebné (styl, témata, publikum, příklady), pak šablonu sestav s poli k doplnění.', tip: 'Funguje i obráceně: „Tady je můj prompt a špatný výstup. Proč selhává?“' },
       { id: 'verify', name: 'Ověřování a oponent', lvl: 3, tag: 'pokročilé', kdy: 'Fakta, čísla, právní a zdravotní informace a důležitá rozhodnutí.', co: 'Nech model vytvořit víc pohledů a porovnat je, nebo ať nový chat zkontroluje první odpověď jako nezávislý oponent. Když se neshodnou, odpověď ber jako nejistou.', spatne: 'Je tahle smlouva v pořádku? (jedna odpověď, slepá důvěra)', dobre: 'F1: Najdi ve smlouvě rizika z pohledu nájemce.\nF2 (nový prompt): „Jsi oponent. Najdi, co analytik přehlédl, a uveď protiargumenty.“\nF3: „Slouč obě do finálního stanoviska s mírou jistoty u každého bodu.“', tip: 'U faktů chtěj zdroj a míru jistoty. Odpověď „nevím“ je lepší než vymyšlená citace.' },
     ],
   },
 
   mistakes: {
-    kicker: 'Čemu se vyhnout',
+    kicker: 'Kontrola zadání',
     title: 'Časté chyby v promptech',
     text: 'Tyhle chyby zhorší výsledek u každého modelu. Oprav je dřív, než sáhneš po pokročilých technikách.',
     items: [
@@ -215,8 +215,8 @@ export default {
   },
 
   builder: {
-    kicker: 'Interaktivní nástroj',
-    title: 'Postav si prompt naživo',
+    kicker: 'Prompt builder',
+    title: 'Sestavení promptu',
     text: 'Vyplň pole a sleduj, jak se skládá tvůj prompt. Pak ho zkopíruj nebo ulož.',
     presetsLabel: 'Předvolby builderu',
     libraryLink: n => `Moje knihovna (${n})`,
@@ -249,7 +249,7 @@ export default {
   },
 
   library: {
-    kicker: 'Tvůj pracovní prostor',
+    kicker: 'Uložené prompty',
     title: 'Moje knihovna',
     text: 'Uloženo jen v tomto prohlížeči. Bez účtu a synchronizace. Vymazáním dat prohlížeče o prompty přijdeš; zálohu si exportuj.',
     export: 'Exportovat knihovnu',
@@ -264,12 +264,12 @@ export default {
 
   agents: {
     kicker: 'Agentní systémy',
-    title: 'Z chatbota agentem',
+    title: 'Části a zapojení agenta',
     text: 'Agent dostane cíl a sám rozhoduje, jedná a opakuje kroky, dokud není hotovo. Níž najdeš části, ze kterých se skládá, a pět běžných způsobů zapojení.',
     parts: [
       { name: 'Model', desc: 'Jazykový model, který rozhoduje, co udělat dál. Co nezvládne model, nezvládne ani agent.' },
       { name: 'Instrukce', desc: 'System prompt: role, cíl, mantinely a kdy je úkol hotový. Bez definice „hotovo“ se agent zacyklí.' },
-      { name: 'Nástroje', desc: 'Funkce, které agent volá: vyhledávání, spuštění kódu, API, práce se soubory. Díky nim může něco udělat, ne jen odpovědět.' },
+      { name: 'Nástroje', desc: 'Funkce, které agent volá: vyhledávání, spuštění kódu, API, práce se soubory. Díky nim může třeba odeslat e-mail nebo upravit soubor.' },
       { name: 'Paměť', desc: 'Krátkodobá (historie) i dlouhodobá (vektorová DB, soubory). Agent ví, co už zjistil.' },
       { name: 'Smyčka', desc: 'Cyklus pozoruj → mysli → jednej → vyhodnoť, který běží, dokud není cíl splněný. Bez smyčky jde o obyčejný chat.' },
       { name: 'Dohled', desc: 'Limity kroků, rozpočtu a oprávnění a místa, kde musí rozhodnout člověk, třeba před platbou nebo smazáním dat.' },
@@ -289,7 +289,7 @@ export default {
 
   loop: {
     kicker: 'Simulace',
-    title: 'Jak funguje agentní smyčka',
+    title: 'Agentní smyčka krok za krokem',
     text: 'Výuková simulace, která nevolá skutečný model ani nástroje. Spusť ji a sleduj cyklus: pozoruj → mysli → jednej → vyhodnoť → opakuj, dokud agent nesplní cíl.',
     play: 'Spustit smyčku',
     pause: 'Pauza',
@@ -346,7 +346,7 @@ export default {
       { t: 'Evaluace (eval)', d: 'Měření kvality na sadě skutečných úloh s předem danými kritérii. Pomáhá porovnat prompty i modely bez spoléhání na jeden povedený výstup.' },
       { t: 'Few-shot', d: 'Pár příkladů vstup→výstup přímo v promptu. Model napodobí vzor líp než slovní popis.' },
       { t: 'Fine-tuning', d: 'Dodatečné trénování pro konkrétní úkol nebo styl. Vyžaduje kvalitní data a měření; nenahrazuje vyhledávání aktuálních faktů.' },
-      { t: 'Halucinace', d: 'Sebejisté, ale nepravdivé tvrzení. Model generuje pravděpodobný text, ne ověřenou pravdu.' },
+      { t: 'Halucinace', d: 'Sebejisté, ale nepravdivé tvrzení. Model skládá pravděpodobný text a fakta si sám neověřuje.' },
       { t: 'Human-in-the-loop', d: 'Architektura, kde člověk schvaluje kritické či nevratné kroky agenta.' },
       { t: 'Kontextové okno', d: 'Kolik tokenů model vidí najednou. Co se nevejde, model nevidí, a proto v dlouhých chatech zapomíná začátek.' },
       { t: 'MCP', d: 'Model Context Protocol: otevřený standard, přes který se k modelu připojují nástroje a data, třeba kalendář nebo databáze.' },
@@ -369,19 +369,19 @@ export default {
     kicker: 'FAQ',
     title: 'Časté otázky',
     items: [
-      { q: 'Musím umět programovat, abych využil agenty?', a: 'Na pochopení principů ne. Pro stavbu vlastních agentů se hodí základy Pythonu a API, ale jednodušší agentní workflow postavíš i v no-code nástrojích. Nejdřív pochop smyčku a architektury, nástroj vyber až potom.' },
+      { q: 'Musím umět programovat, abych mohl používat agenty?', a: 'Na pochopení principů ne. Pro stavbu vlastních agentů se hodí základy Pythonu a API, ale jednodušší agentní workflow postavíš i v no-code nástrojích. Nejdřív pochop smyčku a architektury, nástroj vyber až potom.' },
       { q: 'Jaký je rozdíl mezi chatbotem a agentem?', a: 'Chatbot odpoví na zprávu a čeká na další. Agent dostane cíl a sám ve smyčce rozhoduje, volá nástroje a opakuje kroky, dokud cíl nesplní, aniž bys mu každý krok diktoval.' },
       { q: 'Halucinují i nejnovější modely?', a: 'Ano. Četnost závisí na modelu, úkolu a dostupných podkladech. Model skládá pravděpodobný text a nemá jak si fakta sám ověřit. U faktů proto chtěj zdroje a míru jistoty, důležité údaje ověř a kde to jde, zapni vyhledávání nebo mu dej vlastní podklady (RAG).' },
       { q: 'Vyplatí se platit za prémiové modely?', a: 'U jednoduchých úkolů často stačí levnější nebo bezplatné modely. U složitějšího uvažování, kódu, dlouhého kontextu a agentních smyček ti lepší model ušetří opravy a další kola. Vyzkoušej to na vlastních úkolech.' },
       { q: 'Jak dlouhý má být ideální prompt?', a: 'Tak dlouhý, aby obsahoval potřebný kontext a instrukce. Pět jasných částí (situace, úkol, podklady, kritéria, formát) funguje líp než dlouhý odstavec obecných přání.' },
       { q: 'Co je nejčastější chyba začátečníků?', a: 'Chybějící kontext a vágní zadání: lidé píší modelu, jako by jim viděl do hlavy. Hned za tím je spokojit se s první odpovědí a nenavázat.' },
-      { q: 'Kdy je čas na agenta a ne jen prompt?', a: 'Když úkol potřebuje víc kroků, aktuální data nebo akce mimo chat a ty bys jinak ručně kopíroval výstupy mezi prompty. Když to zvládne jeden dobrý prompt nebo krátký řetěz, agenta nepotřebuješ.' },
+      { q: 'Kdy místo promptu použít agenta?', a: 'Když úkol potřebuje víc kroků, aktuální data nebo akce mimo chat a ty bys jinak ručně kopíroval výstupy mezi prompty. Když to zvládne jeden dobrý prompt nebo krátký řetěz, agenta nepotřebuješ.' },
       { q: 'Jsou moje data v promptu v bezpečí?', a: 'Záleží na poskytovateli a nastavení. Hesla, rodná čísla ani zdravotní záznamy do veřejných nástrojů nevkládej. Ve firmě hledej režim, ve kterém se model na tvých datech netrénuje, a drž se GDPR. Když si nejsi jistý, data anonymizuj.' },
     ],
   },
 
   footer: {
-    about: 'Praktický průvodce promptováním, výběrem modelů a agentními systémy. Učení praxí, ne teorií.',
+    about: 'Průvodce psaním zadání, výběrem modelů a agenty. Každý krok končí úkolem, který si vyzkoušíš.',
     columns: [
       ['Fáze', [['Začátečník', '/zacatecnik/'], ['Pokročilý', '/pokrocily/'], ['Master', '/master/']]],
       ['Procvičování', [['Trénink zadání', '/zacatecnik/#trenink'], ['Techniky', '/pokrocily/#techniky'], ['Úkoly podle profese', '/pokrocily/#profese'], ['Simulátor smyčky', '/master/#smycka']]],
