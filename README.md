@@ -46,9 +46,11 @@ npm run build   # production build into dist/
 npm run preview # serve the built dist/ locally
 ```
 
+The redesign retains the [bilingual route map](src/routes.mjs). See the [design notes](design-system/promptujai/MASTER.md) for typography, illustrations and mobile layout. The preservation tests use `scripts/baseline.json` to compare files with their state before the redesign. When intentionally updating content, repository data or dependencies, review the changed files and update their baseline checksums accordingly.
+
 ## Editing content
 
-All visible text lives in two files with the same structure:
+The Czech and English content files have the same structure. Stage content lives in the corresponding `stages.cs.js` and `stages.en.js` modules. Short display headings are in `Stages.jsx` and `Explore.jsx`.
 
 - `src/content/cs.js` — Czech
 - `src/content/en.js` — English
@@ -69,10 +71,12 @@ fields plus an `en` object with the English versions. See `docs/repository-catal
 index.html, en/…, repozitare/…   one HTML entry per page and language (meta tags, hreflang, OG image)
 src/main.jsx, src/catalog-main.jsx  page entry scripts
 src/i18n.jsx                     loads the right content file and provides it to components
-src/content/{cs,en}.js           all copy
-src/App.jsx                      home page layout
+src/content/                     Czech and English content
+src/App.jsx                      page selection and tools layout
+src/Stages.jsx                   home, quiz, stage navigation and lessons
+src/typography.js                Czech non-breaking spaces for displayed text
 src/SiteNav.jsx                  header (with language switch) and footer
-src/Explore.jsx                  hero, model picker, workflows, shared SectionHead/Mark
+src/Explore.jsx                  model picker, workflows, shared SectionHead/Mark
 src/Studio.jsx                   task launcher, prompt builder, local prompt library
 src/Learn.jsx                    career paths, roadmap, techniques, practice, agents, loop, templates, glossary, FAQ
 src/practice.mjs                 keyword checker for the practice exercise (tested)
@@ -80,7 +84,7 @@ src/RepositoryCatalog.jsx        repository catalog page
 src/catalog-utils.mjs            catalog filtering/sorting (tested)
 src/styles.css                   the whole design system
 scripts/*.test.mjs               tests (node:test)
-public/                          favicon, OG images, robots.txt, sitemap.xml, 404.html
+public/                          illustrations, local fonts and licenses, favicon, OG images, robots.txt, sitemap.xml, 404.html
 ```
 
 ## Deployment

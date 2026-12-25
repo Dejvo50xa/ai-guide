@@ -1,9 +1,17 @@
-# PromptujAI — vizuální systém
+# PromptujAI · Výstup od zadání k agentům
 
-Redesign 30. 9. 2026: „Refined blue“. Zachovává světle modrou paletu, kterou si uživatel vybral, ale s výraznější hierarchií, méně soupeřícími kartami a jedním stylovým souborem (`src/styles.css`, tokeny v `:root`). Inline styly a animace při scrollování byly odstraněny.
+Výtvarným motivem je výstup v 18 praktických krocích. Tři modré značky na rytině vedou na stejné adresy jako očíslované řádky pod ní. Každý řádek má šest dílů postupu. Stan patří prvnímu úkolu, chata vlastním postupům a vrchol testování agentů. Mapa s kompasem označuje nástroje. Přímý odkaz na nástroj je i v navigaci.
 
-Barvy: pozadí #f3f8fd, pás sekce #eaf3fc, karty #ffffff, text #16324d, sekundární text #4b6580, akcent #2f6fa8, jemný akcent #e3effa, hlavní tlačítko (navy) #16324d, hranice #d6e5f2 / #b3cde4. Varování #7a5210 na #fbf3e4, chyba #8b3a30 na #fbefec.
+## Barvy a sazba
 
-Písma: nadpisy Manrope 700/800, text Inter 400/500/600 (Google Fonts, `display=swap`), kód systémový monospace. Šířka obsahu 1200 px, okraje 32 px (20 px na mobilu). Karty 16 px zaoblení, tlačítka a pole 10 px. Pohyb jen při interakci (hover), `prefers-reduced-motion` vše vypíná.
+Hlavní inkoust `#102449`, doplňková modř `#154ACC`, červená `#E33823` pro cestu a vlajky v ilustracích. Světlé plochy jsou bílé a ledově modré. Zvlášť jsou definované sémantické barvy hlášení a stavů. Barva nikdy sama nenese informaci o splnění úkolu.
 
-Rozvržení: úvod rozdělený na text a ukázku slabého a silného promptu; sekce se střídají se světlejším pásem. Zlomy 1080 px (menu místo odkazů), 860 px (jeden sloupec u rozdělených bloků), 620 px (jeden sloupec všude). Viditelný focus (2 px akcent), nativní `<dialog>` pro detail techniky, `<details>` pro FAQ.
+Manrope pro nadpisy a Inter pro ostatní text. Obě písma jsou lokální s latinkou i rozšířenou latinkou. Základní škála při výchozím nastavení je 14, 16, 19, 27, 44 a 98 px. Na užších obrazovkách se tři úrovně nadpisů a perex zmenšují plynule. Tituly vnitřních stránek jsou menší variantou hlavního nadpisu. Velikosti, odsazení, barvy a šířky jsou na začátku `src/styles.css`.
+
+## Rozvržení
+
+- Obsah do šířky 1 312 px včetně okrajů. Menu se mění na rozbalovací při 1 080 px.
+- Pod 720 px zůstává jedna hlavní akce. Fáze mají vlastní dvousloupcovou sazbu pro název s obrázkem a postup s akcí.
+- Od 860 px směrem dolů mají pole a výstup v builderu vzájemné zkratky. Přenos fokusu nemění URL.
+- Interakce fungují bez animací. Čára postupu při čtení se kreslí jen v podporovaných prohlížečích bez omezení pohybu.
+- Změny českých mezer se týkají prezentační vrstvy. Filtry, obsah schránky, datové soubory a exporty používají původní hodnoty.
