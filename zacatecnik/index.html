@@ -6,15 +6,14 @@
     <title>AI pro začátečníky v 6 krocích | PromptujAI</title>
     <meta name="description" content="Vyber si AI aplikaci, napiš první zadání, dolaď odpověď a nauč se ověřit fakta. Šest kroků asi na hodinu, zdarma." />
     <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#f6f3ec" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://www.promptujai.cz/zacatecnik/" />
     <link rel="alternate" hreflang="cs" href="https://www.promptujai.cz/zacatecnik/" />
     <link rel="alternate" hreflang="en" href="https://www.promptujai.cz/en/beginner/" />
     <link rel="alternate" hreflang="x-default" href="https://www.promptujai.cz/zacatecnik/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" />
+    <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="PromptujAI" />
     <meta property="og:url" content="https://www.promptujai.cz/zacatecnik/" />
@@ -23,6 +22,7 @@
     <meta property="og:title" content="AI pro začátečníky v 6 krocích | PromptujAI" />
     <meta property="og:description" content="Vyber si AI aplikaci, napiš první zadání, dolaď odpověď a nauč se ověřit fakta. Šest kroků asi na hodinu, zdarma." />
     <meta property="og:image" content="https://www.promptujai.cz/og.png" />
+    <meta property="og:image:alt" content="Piš AI zadání, která fungují. Srovnání slabého a silného promptu." />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -33,6 +33,7 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>document.getElementById("root").innerHTML = '<p class="load-error" role="status">Načítám průvodce…</p>'</script>
     <noscript><h1>AI pro začátečníky v 6 krocích</h1><p>Vyber si AI aplikaci, napiš první zadání, dolaď odpověď a nauč se ověřit fakta. Šest kroků asi na hodinu, zdarma. Pro interaktivní obsah zapni JavaScript.</p><p><a href="/zacatecnik/">AI pro začátečníky v 6 krocích</a> <a href="/pokrocily/">AI pro pokročilé: vlastní instrukce, projekty a šablony</a> <a href="/master/">AI master: skilly, agenti a testování</a> <a href="/nastroje/">AI nástroje: prompt builder, modely a šablony</a></p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
