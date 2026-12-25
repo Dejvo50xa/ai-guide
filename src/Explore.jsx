@@ -163,7 +163,7 @@ export function ModelExplorer() {
             <h3>{typeset(m.name)}</h3>
             <p>{typeset(m.desc)}</p>
             <div className="tip">{typeset(m.tip)}</div>
-            <a className="link" href={sources[m.brand]} target="_blank" rel="noopener noreferrer">
+            <a className="link" href={m.url ?? sources[m.brand]} target="_blank" rel="noopener noreferrer">
               {typeset(models.official)}
             </a>
           </article>

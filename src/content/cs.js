@@ -1,7 +1,7 @@
 // Czech content for the whole site. en.js must mirror this structure (checked by scripts/content.test.mjs).
 import { home, stageUi, stages } from './stages.cs.js';
 
-const verified = '13. 12. 2026';
+const verified = '13.–25. 12. 2026';
 
 export default {
   lang: 'cs',
@@ -73,6 +73,7 @@ export default {
       { name: 'GPT-6.3 Astra', brand: 'OpenAI', type: 'text', tag: 'Náročné úkoly', desc: 'Vlajková loď OpenAI na složité uvažování a programování.', tasks: ['research', 'code'], tip: 'Zadej cíl, podklady a kritéria hotového výsledku.' },
       { name: 'GPT-6.2 Sol / 6.1 Terra / 6 Luna', brand: 'OpenAI', type: 'text', tag: 'Efektivní provoz', desc: 'Sol na každodenní práci a agenty, Terra je rychlá a dobře píše a pracuje s obrázky, Luna je nejlevnější na velké objemy.', tasks: ['write', 'data'], tip: 'Začni menším modelem a ověř kvalitu na skutečných příkladech.' },
       { name: 'Claude Fable 5.2', brand: 'Anthropic', type: 'text', tag: 'Složité projekty', desc: 'Náročné uvažování a dlouhé agentní úkoly.', tasks: ['research', 'code'], tip: 'Urči milníky, výstupy a okamžiky pro kontrolu.' },
+      { name: 'Claude Opus 5.6', brand: 'Anthropic', type: 'text', tag: 'Vývoj a analýza', desc: 'Pomůže s úpravami kódu napříč soubory, čtením složitých grafů a porovnáním podkladů pro zprávu.', tasks: ['write', 'research', 'code', 'data'], tip: 'Přilož graf a požádej o tabulku hodnot. Nech model označit čísla, která jen odhadl.', url: 'https://platform.claude.com/docs/en/models/opus-5-6/overview' },
       { name: 'Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5', brand: 'Anthropic', type: 'text', tag: 'Práce a vývoj', desc: 'Opus pro většinu náročné práce, Sonnet jako rychlejší střed, Haiku na rychlé třídění a vytahování údajů.', tasks: ['write', 'code', 'data'], tip: 'Přilož příklad požadovaného výstupu a konkrétní omezení.' },
       { name: 'Gemini 4 Carbon / Neon / Hydrogen', brand: 'Google', type: 'text', tag: 'Vícekroková práce', desc: 'Carbon na nejtěžší uvažování a vědu, Neon na rychlou práci na špičkové úrovni, Hydrogen na běžné programování a agenty. Argon Google 15. 12. 2026 vypnul.', tasks: ['code', 'data', 'research'], tip: 'Děl práci na ověřitelné kroky s jasným výsledkem.' },
       { name: 'GPT-Image-2.6 Sunburst / Flare', brand: 'OpenAI', type: 'image', tag: 'Obrázky', desc: 'Sunburst pro detailní generování a úpravy, Flare pro rychlé zkoušení variant.', tasks: ['image'], tip: 'Popiš kompozici, světlo, poměr stran a co zachovat.' },

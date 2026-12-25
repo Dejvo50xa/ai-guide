@@ -1,7 +1,7 @@
 // English content. Must mirror the structure of cs.js (checked by scripts/content.test.mjs).
 import { home, stageUi, stages } from './stages.en.js';
 
-const verified = 'Dec 13, 2026';
+const verified = 'Dec 13–25, 2026';
 
 export default {
   lang: 'en',
@@ -73,6 +73,7 @@ export default {
       { name: 'GPT-6.3 Astra', brand: 'OpenAI', type: 'text', tag: 'Hard problems', desc: "OpenAI's flagship for complex reasoning and coding.", tasks: ['research', 'code'], tip: 'Give it the goal, your material, and what a finished result looks like.' },
       { name: 'GPT-6.2 Sol / 6.1 Terra / 6 Luna', brand: 'OpenAI', type: 'text', tag: 'Cost-efficient', desc: 'Sol for everyday work and agents, Terra is fast with clear writing and good image handling, Luna is the cheapest for high volume.', tasks: ['write', 'data'], tip: 'Start with the smaller model and check quality on real examples.' },
       { name: 'Claude Fable 5.2', brand: 'Anthropic', type: 'text', tag: 'Complex projects', desc: 'Demanding reasoning and long agentic tasks.', tasks: ['research', 'code'], tip: 'Set milestones, deliverables, and checkpoints for review.' },
+      { name: 'Claude Opus 5.6', brand: 'Anthropic', type: 'text', tag: 'Coding and analysis', desc: 'Use it to edit code across files, read complex charts, and compare sources for a report.', tasks: ['write', 'research', 'code', 'data'], tip: 'Attach a chart and ask for a table of values. Have the model flag any numbers it had to estimate.', url: 'https://platform.claude.com/docs/en/models/opus-5-6/overview' },
       { name: 'Claude Opus 5.5 / Sonnet 5.5 / Haiku 5.5', brand: 'Anthropic', type: 'text', tag: 'Work and coding', desc: 'Opus for most demanding work, Sonnet as the faster middle, Haiku for quick sorting and extraction.', tasks: ['write', 'code', 'data'], tip: 'Attach an example of the output you want and concrete constraints.' },
       { name: 'Gemini 4 Carbon / Neon / Hydrogen', brand: 'Google', type: 'text', tag: 'Multi-step work', desc: 'Carbon for the hardest reasoning and science, Neon for fast frontier-level work, Hydrogen for everyday coding and agents. Google retired Argon on 15 Dec 2026.', tasks: ['code', 'data', 'research'], tip: 'Split the work into verifiable steps with clear outcomes.' },
       { name: 'GPT-Image-2.6 Sunburst / Flare', brand: 'OpenAI', type: 'image', tag: 'Images', desc: 'Sunburst for detailed generation and editing; Flare for fast iteration.', tasks: ['image'], tip: 'Describe composition, lighting, aspect ratio, and what to keep.' },
